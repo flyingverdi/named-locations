@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+	The crew log: where each crew member joined or was lost, newest first.
+
+	"Check the crew log." sits at the top level of the storage menu, beside
+	"Check the mission report." (user, 2026-09-18): appended to
+	STORAGE_CHECK_BUTTON in MV's events_special_storage.xml, the menu the
+	storage button opens. Not to STORAGE_CHECK_REAL: that is the "What do you
+	want to do?" MV shows at empty beacons and after most events, and the
+	choice there was unwanted (user, 2026-09-18).
+
+	NO CHOICE HERE MAY <event load="..."/> A LOG DIALOG FROM A LOG DIALOG. FTL
+	builds the event behind every <event load> as soon as the event holding the
+	choice is built, so a dialog that loads itself (or two that load each other)
+	builds forever - the first version paged between three dialogs that way, and
+	opening the mission report that held it crashed the game (2026-09-18).
+	Paging goes through <loadEvent>, which is resolved only when the choice is
+	taken: MV's own toggle menus loop back that way (COMBAT_CHECK_TOGGLE), as
+	does our addon menu. Return goes to STORAGE_CHECK, which is itself only a
+	<loadEvent>, the way MV's submenus return.
+
+	The mod replaces the dialog's text as it opens (POST_CREATE_CHOICEBOX, as
+	MV's custom-gatling-name.lua does), so the text below only shows if it
+	can't. nl_log_step says which way to page: 0 newest, 1 older, 2 newer. The
+	mod knows the dialog by its name, or by the text below if the game reports
+	another name for a loaded event - so keep that sentence as it is.
+
+	Not named STORAGE_CHECK_*: the mod treats that prefix as MV's storage menu
+	when it guesses how a crew member joined.
+-->
+
+<FTL>
+
+<mod:findName type="event" name="STORAGE_CHECK_BUTTON">
+	<mod-append:choice hidden="true">
+		<text>Check the crew log.</text>
+		<event>
+			<variable name="nl_log_step" op="set" val="0"/>
+			<loadEvent>NL_CREW_LOG</loadEvent>
+		</event>
+	</mod-append:choice>
+</mod:findName>
+
+<event name="NL_CREW_LOG">
+	<text>The crew log could not be read.</text>
+	<choice hidden="true">
+		<text>Older entries.</text>
+		<event>
+			<variable name="nl_log_step" op="set" val="1"/>
+			<loadEvent>NL_CREW_LOG</loadEvent>
+		</event>
+	</choice>
+	<choice hidden="true">
+		<text>Newer entries.</text>
+		<event>
+			<variable name="nl_log_step" op="set" val="2"/>
+			<loadEvent>NL_CREW_LOG</loadEvent>
+		</event>
+	</choice>
+	<choice hidden="true">
+		<text>Return.</text>
+		<event load="STORAGE_CHECK"/>
+	</choice>
+</event>
+
+</FTL>

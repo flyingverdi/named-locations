@@ -1,0 +1,26 @@
+<metadata>
+  <title><![CDATA[Named Locations]]></title>
+  <author><![CDATA[flyingverdi]]></author>
+  <threadUrl><![CDATA[https://github.com/flyingverdi/named-locations]]></threadUrl>
+  <version><![CDATA[1.0]]></version>
+  <description>
+<![CDATA[
+# Named Locations
+Gives every beacon a name, shown in an FTL-style window over the space view,
+and adds a compass of the beacons you can jump to, the jumps left to the exit
+and the rebel fleet. Also adds a crew log to the storage menu. Both the name
+box and the compass can be switched off from the mod's icon in the addon strip.
+
+Each beacon in a sector gets a different name, and the same beacon always
+keeps its name across save and reload. Only pinned quest beacons are written
+to the save file. To change the word lists, edit `names/` in the source
+repository and rebuild.
+
+Box position, size and font are the constants at the top of
+`data/named_locations/named_locations.lua`.
+
+## Requirements
+Multiverse. Patch this mod *after* Multiverse.
+]]>
+  </description>
+</metadata>

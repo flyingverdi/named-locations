@@ -1,0 +1,10 @@
+# The tooltip shown when hovering the "?" pane at the left end of the compass.
+# Each line below becomes one line of the tooltip. Lines starting with # are
+# ignored, and so are blank lines. Leave no text at all and the mod uses its
+# own built-in wording.
+# Stick to plain characters: FTL's fonts may not have fancy dashes or dots.
+Compass: Shows all beacons connected to this one. Center is straight ahead (right on the star map), left and right are from this perspective.
+Filled: Ahead - Hollow: Behind
+Bigger: Closer - Smaller: Further
+White: Unexplored - Grey: Explored - Red: Exit Beacon
+Exclamation Point: Fleet

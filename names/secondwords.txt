@@ -1,0 +1,19 @@
+# Optional second words, e.g. "Kronos" + "Reach" -> "Kronos Reach".
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave the file empty to never add second words.
+#
+# Starter list carried over from the old generator -- replace freely.
+
+Drift
+Span
+Transit
+Array
+Fold
+Run
+Refuge
+Divide
+Landing
+Link
+Relay
+Node
+

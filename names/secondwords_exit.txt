@@ -1,0 +1,13 @@
+# Second words used only at the sector exit beacon, in place of secondwords.txt.
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and the exit beacon uses secondwords.txt like any other.
+# Active: the one beacon per sector the map marks as the exit (loc.beacon).
+# It is a map flag, not an event, so the exit keeps its word however its event
+# changes. The exit beats everything else: an exit with a store or in a nebula
+# still uses this list.
+# Starter words below -- replace them freely.
+Gate
+Portal
+Gateway
+Passage
+

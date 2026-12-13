@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FTL>
+	<mod:findLike type="scripts">
+		<mod-append:script>data/named_locations/names.lua</mod-append:script>
+		<mod-append:script>data/named_locations/environments.lua</mod-append:script>
+		<mod-append:script>data/named_locations/crew_joins.lua</mod-append:script>
+		<mod-append:script>data/named_locations/named_locations.lua</mod-append:script>
+	</mod:findLike>
+
+	<!--
+	Pinned-beacon storage. nl_pin_seed fingerprints the sector the pins belong
+	to; each slot holds one beacon's packed coordinates and its event hash.
+	Raising PIN_SLOTS in named_locations.lua means adding matching pairs here.
+	-->
+	<variable name="nl_pin_seed" op="set" val="0"/>
+
+	<!--
+	The crew log's ~1800 variables (nl_log_*) are declared nowhere: a variable
+	created at runtime survives a full FTL relaunch (the debug build's probe,
+	2026-09-18). See CREW LOG in named_locations.lua.
+	nl_log_step is the log dialog's paging direction, set by its own choices
+	(data/events_special_storage.xml.append); declared because XML sets it.
+	-->
+	<variable name="nl_log_step" op="set" val="0"/>
+
+	<variable name="nl_pin_1_loc" op="set" val="0"/>
+	<variable name="nl_pin_1_evt" op="set" val="0"/>
+	<variable name="nl_pin_2_loc" op="set" val="0"/>
+	<variable name="nl_pin_2_evt" op="set" val="0"/>
+	<variable name="nl_pin_3_loc" op="set" val="0"/>
+	<variable name="nl_pin_3_evt" op="set" val="0"/>
+	<variable name="nl_pin_4_loc" op="set" val="0"/>
+	<variable name="nl_pin_4_evt" op="set" val="0"/>
+	<variable name="nl_pin_5_loc" op="set" val="0"/>
+	<variable name="nl_pin_5_evt" op="set" val="0"/>
+	<variable name="nl_pin_6_loc" op="set" val="0"/>
+	<variable name="nl_pin_6_evt" op="set" val="0"/>
+	<variable name="nl_pin_7_loc" op="set" val="0"/>
+	<variable name="nl_pin_7_evt" op="set" val="0"/>
+	<variable name="nl_pin_8_loc" op="set" val="0"/>
+	<variable name="nl_pin_8_evt" op="set" val="0"/>
+
+	<!--
+	The settings from the addon menu (data/events_addon_icon.xml.append).
+	metaVariable, not variable: a setting belongs to the profile, so it holds
+	across runs the way MV's speedui_setting does.
+
+	These are declared for the same reason MV declares its own, but nothing
+	depends on the declaration being read: 0 means "never set" and the mod
+	treats anything but 2 as on, so a profile that has never seen these reads 0
+	and gets the default. Declaring val="1" would not have reached an existing
+	profile anyway, which is the trap MV guards against in events.lua:105.
+	-->
+	<metaVariable name="nl_set_name_box" op="set" val="0"/>
+	<metaVariable name="nl_set_compass" op="set" val="0"/>
+</FTL>

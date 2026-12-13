@@ -1,0 +1,12 @@
+# Second words used only at asteroid field beacons, in place of secondwords.txt.
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and asteroid beacons use secondwords.txt like any other.
+
+Belt
+Field
+Shoal
+Swarm
+Rim
+Ring
+Debris
+Rubble

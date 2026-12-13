@@ -1,0 +1,6 @@
+# Second words used only at Multiverse's gravastar beacons, in place of
+# secondwords.txt (and of secondwords_star.txt).
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and gravastar beacons use secondwords.txt like any other.
+# Active: MV marks these with the GRAVITY_SURGE triggered event on the beacon.
+

@@ -1,0 +1,21 @@
+# Build output -- attach .ftl files to GitHub releases instead of committing them
+dist/
+*.ftl
+
+# Local copy of Multiverse, read by the generators. Not ours to redistribute.
+MV/
+
+# Python
+dev/venv/
+__pycache__/
+*.pyc
+
+# Generated reports and preview sheets
+dev/out/
+dev/crew-joins-report.txt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

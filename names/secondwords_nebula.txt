@@ -1,0 +1,10 @@
+# Second words used only at nebula beacons, in place of secondwords.txt.
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and nebula beacons use secondwords.txt like any other.
+
+Cloud
+Nebula
+Mist
+Veil
+Fog
+Shroud

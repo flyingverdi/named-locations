@@ -1,0 +1,37 @@
+# How the crew log says someone joined: "Rankin (Engi), <phrase> at <beacon>".
+# The mod adds " at <beacon name>" itself, so write only the phrase.
+#
+# Each line is:   phrase = KEYWORDS
+# A keyword matches one whole word of an MV event's name, split on "_":
+# SLAVER matches DUSK_SLAVER_TRADE but not SLAVERS. Keywords are case-insensitive.
+# Lines are tried top to bottom and the first match wins, so put the more
+# specific phrases higher up.
+# Every event shown at the beacon counts, newest first -- the one you arrived
+# at too, so SLAVER_FRIENDLY's slave is "freed from slavers" even though the
+# purchase itself happens in an event it loads.
+#
+# Keywords starting with @ aren't words in event names but situations the mod
+# recognises on its own. Each needs a line somewhere, or it falls back to
+# @fallback:
+#   @start          aboard when the run begins
+#   @storage_menu   made through MV's storage menu (clone cannon, duplicators,
+#                   Prophet summons...) -- every STORAGE_CHECK_ event
+#   @store_beacon   joined at a store beacon while no event was being shown
+#   @surrender      the enemy ship surrendered and handed crew over
+#   @crew_killed    you killed an enemy ship's crew and freed who was left
+#   @ship_destroyed found after destroying an enemy ship
+#   @fallback       nothing else matched -- must be present
+#
+# dev/build.sh reports how many of MV's crew-granting events each line catches.
+# Blank lines and lines starting with # are ignored.
+
+was original crew = @start
+created aboard = @storage_menu CLONE CLONES CLONECANNON DUPLICATOR SPAWNER SUMMON BREEDER HATCH HATCHERY EGGS CULTIVATOR BEANS
+freed from slavers = SLAVE SLAVES SLAVER SLAVERS MANTISSLAVE MINDSLAVES JAILER PRISONERS PRISONBREAK POW HOSTAGE HOSTAGES ABDUCTED CAPTURED ZOO
+surrendered = @surrender SURRENDER DEFECTOR DESERTERS TURNCOAT GIVEUP
+freed from a defeated ship = @crew_killed DEADCREW DEAD
+pulled from the wreckage = @ship_destroyed
+hired = @store_beacon HIRE TAVERN RECRUIT RECRUITMENT RECRUITER MERCENARY PURCHASE STORE STOREEVENT BAR ODDSHOP BLACKMARKET TRADELIST CARAVAN SHOP
+rescued = DISTRESS RESCUE RESCUED SAVE SAVED SURVIVOR SURVIVORS STRANDED REFUGEE REFUGEES LOST ESCAPE EVACUATIONS INJURED HURTMINER MAROONED LIFERAFT POD CRASH WRECK WRECKAGE EXPLODED FIRE SUFFOCATING HELP
+won over = WIN VICTORY REWARD SUCCESS ACCEPT GIFT OFFER JOIN FREECREW
+joined the crew = @fallback

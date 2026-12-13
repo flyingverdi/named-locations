@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+	The mod's entry in Multiverse's addon strip, and its settings menu.
+
+	The strip is built by MV/data/mv_scripts/addon-icon.lua, which parses this
+	file at load and gives every <event name="ADDON_*"> an icon in the HUD.
+	The icon's art path comes from the event name with the ADDON_ prefix cut
+	and the rest lowercased - so ADDON_NAMED_LOCATIONS wants
+	img/addons/named_locations_on.png and _select2.png, 24x14, drawn by
+	dev/gen_frames.py. <hover-text> is the icon's tooltip; clicking the icon
+	loads the event itself, which is the menu below.
+
+	The menu is MV's own toggle pattern, copied from COMBAT_CHECK_TOGGLE in
+	MV/data/events_special_storage.xml: one pair of choices per setting, each
+	gated on the value with req/lvl/max_lvl so only the one matching the
+	current state is shown, each setting the other value and loading this event
+	again so the menu redraws with its labels updated. CANCEL is MV's do-nothing
+	event (events_special_mechanical.xml:16).
+
+	The values are 0 = never set, 1 = on, 2 = off, and the mod treats anything
+	that is not 2 as on - so [Currently Enabled] must cover 0 as well as 1, or
+	a player who has never opened this menu would see neither choice. See
+	SETTINGS in data/named_locations/named_locations.lua for why the default
+	cannot simply be declared as 1.
+
+	Adding a setting is one more pair of choices here and one more row in
+	SETTINGS. Nothing else needs to know.
+-->
+
+<FTL>
+
+<event name="ADDON_NAMED_LOCATIONS">
+	<hover-text>NAMED LOCATIONS
+	Click to change what it shows.</hover-text>
+
+	<text>NAMED LOCATIONS
+
+	Every beacon gets a name, shown above the hull readout, with a compass below it: one dot per beacon connected to this one, placed by the bearing you would travel to reach it. The left pane explains itself; the right counts the jumps still to make to the sector exit.
+
+	Either part can be switched off here. The setting is kept with your profile, so it holds for new runs as well as this one.</text>
+
+	<choice hidden="true">
+		<text>Close.</text>
+		<event load="CANCEL"/>
+	</choice>
+
+	<choice req="nl_set_name_box" blue="false" lvl="0" max_lvl="1">
+		<text>The beacon name box. [Currently Enabled]</text>
+		<event>
+			<metaVariable name="nl_set_name_box" op="set" val="2"/>
+			<loadEvent>ADDON_NAMED_LOCATIONS</loadEvent>
+		</event>
+	</choice>
+	<choice req="nl_set_name_box" blue="false" lvl="2">
+		<text>The beacon name box. [Currently Disabled]</text>
+		<event>
+			<metaVariable name="nl_set_name_box" op="set" val="1"/>
+			<loadEvent>ADDON_NAMED_LOCATIONS</loadEvent>
+		</event>
+	</choice>
+
+	<choice req="nl_set_compass" blue="false" lvl="0" max_lvl="1">
+		<text>The compass. [Currently Enabled]</text>
+		<event>
+			<metaVariable name="nl_set_compass" op="set" val="2"/>
+			<loadEvent>ADDON_NAMED_LOCATIONS</loadEvent>
+		</event>
+	</choice>
+	<choice req="nl_set_compass" blue="false" lvl="2">
+		<text>The compass. [Currently Disabled]</text>
+		<event>
+			<metaVariable name="nl_set_compass" op="set" val="1"/>
+			<loadEvent>ADDON_NAMED_LOCATIONS</loadEvent>
+		</event>
+	</choice>
+
+</event>
+
+</FTL>

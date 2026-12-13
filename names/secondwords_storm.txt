@@ -1,0 +1,11 @@
+# Second words used only at ion storm beacons, in place of secondwords.txt.
+# An ion storm sits inside a nebula; storm beacons use this list, not the nebula one.
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and ion storm beacons use secondwords.txt like any other.
+# Active: read from the event XML's <environment type="storm"/> at build time.
+
+Storm
+Cyclone
+Vortex
+Disturbance
+Anomaly

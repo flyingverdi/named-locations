@@ -1,0 +1,26 @@
+# How the crew log says someone was lost: "Rankin (Engi), <phrase> at <beacon>".
+# The mod adds " at <beacon name>" itself, so write only the phrase.
+#
+# Each line is:   phrase = @situation
+# Nothing in the game records why a crew member died, so the mod guesses the
+# situation from where they were and what was going on around them just before:
+#   @left         gone without dying -- an event took them, or they walked off
+#   @died         died, and nothing below fits
+#   @suffocated   died while suffocating
+#   @burned       died in a room on fire
+#   @boarders     died fighting aboard your own ship
+#   @boarding     died aboard the enemy ship
+#   @enemy_ship   left aboard an enemy ship when it was destroyed or you jumped
+# Every situation needs exactly one line. Order and wording are free: the save
+# records the situation, not the phrase, so rewording changes old entries'
+# text but never what they mean. Two situations can share a phrase.
+#
+# Blank lines and lines starting with # are ignored.
+
+left the crew = @left
+died = @died
+suffocated = @suffocated
+burned to death = @burned
+killed by boarders = @boarders
+killed while boarding = @boarding
+lost aboard an enemy ship = @enemy_ship

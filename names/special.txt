@@ -1,0 +1,111 @@
+# Hand-written names for special beacons -- quest planets, unique landmarks.
+#
+#   EVENT_NAME = Display Name
+#
+# EVENT_NAME is the event FTL runs at that beacon. Find it in the Hyperspace
+# console, or search MV's data files (MV/data/mv_scripts/events.lua is full of
+# examples). These names are pinned and survive the event changing once you
+# complete it. Blank lines and lines starting with # are ignored.
+#
+# NEBULA_LIGHT_STARGROVE_LISTENING_POST_QUEST = Stargrove Listening Post
+# NEBULA_DYNASTY_SPECIALRUIN = The Sundered Ruin
+# REALM_MADNESS_START = The Waking Threshold
+
+# ---------------------------------------------------------------------------
+# Sector start beacons. Every sector description in MV declares a <startEvent>
+# (83 of them, 78 distinct names) and the beacon you arrive on runs it, so
+# naming one here names that sector's entry point. The sector each belongs to
+# is in brackets, with one of its possible titles as a reminder of the mood.
+#
+# Uncomment a line and fill in the name. Each one you use costs one of the 8
+# pin slots in that sector, since a special beacon is pinned when you stand on
+# it -- and you always stand on the start beacon.
+#
+# Sector EXIT beacons are handled by names/secondwords_exit.txt instead: the
+# exit is found by a map flag, which needs no pin slot and doesn't change with
+# the sector's state. (Exit events -- FINISH_BEACON_* -- would still work here
+# if you ever want one exit to carry a fixed name; a match here beats the list.)
+# ---------------------------------------------------------------------------
+
+# CASHMIRE_PANTS           =                    (SECRET_DYLAN -- Hoedown)
+# ENTER_ABANDONED          =                    Abandoned Frontier
+# ENTER_ANCIENT            =                    (SECRET_ANCIENT -- Ancient Wastelands)
+# ENTER_ASTEROID           =                    Mining Colony Outer Rim
+# ENTER_AUGMENTED          =                    Augmented Landing Point
+# ENTER_AUTO               =                    Automated Shipyard Defense Perimeter
+# ENTER_AUTO_UNIQUE        =                    Central Shipyard Defense Perimeter
+# ENTER_CLAN               =                    Guild Border Lodge
+# ENTER_COALITION          =                    (SECTOR_COALITION -- Coalition Sector)
+# ENTER_COALITION_UNIQUE   =                    Coalition Stronghold Perimeter
+# ENTER_CRYSTAL            =                    (SECTOR_IMPERIAL -- Imperial Sector)
+# ENTER_CRYSTAL_UNIQUE     =                    (SECTOR_IMPERIAL_UNIQUE -- Imperial New-Homelands [!])
+# ENTER_DUSKBRINGER        =                    (SECTOR_DUSKBRINGER -- Duskbringer Sector)
+# ENTER_DUSKBRINGER_UNIQUE =                    (SECTOR_DUSKBRINGER_UNIQUE -- Duskbringer Stronghold [!])
+# ENTER_DYNASTY            =                    (SECTOR_DYNASTY -- Spectral Sector)
+# ENTER_DYNASTY_UNIQUE     =                    (SECTOR_DYNASTY_UNIQUE -- Spectral Capital [!])
+# ENTER_ENGI               =                    Harmony Sector Limit
+# ENTER_ENGI_UNIQUE        =                    Harmony Coreworlds Firewall
+# ENTER_FEDERATION         =                    Federation Sector Outskirts
+# ENTER_FEDERATION_UNIQUE  =                    (SECTOR_FEDERATION_UNIQUE -- Federation Embassy [!])
+# ENTER_FREEMANTIS         =                    (SECTOR_FREEMANTIS -- Free Mantis Sector)
+# ENTER_FREEMANTIS_UNIQUE  =                    (SECTOR_FREEMANTIS_UNIQUE -- Hunting Grounds [!])
+# ENTER_GHOST              =                    (SECTOR_VAGABOND -- Vagabond Nebulae)
+# ENTER_GHOST_UNIQUE       =                    (SECTOR_VAGABOND_UNIQUE -- Spectral Wastelands [!])
+# ENTER_LANIUS             =                    (SECTOR_LANIUS_UNIQUE -- Lanius Swarmlands [!])
+# ENTER_LEECH              =                    Republican Sector Frontier
+# ENTER_LEECH_UNIQUE       =                    Republic Capitol Garrison
+# ENTER_LOSTSUN            =                    (SECTOR_LOSTSUN_UNIQUE -- Lost Sun Stronghold [!])
+# ENTER_MANTIS             =                    (SECTOR_HIVE -- Hive Sector)
+# ENTER_MANTIS_UNIQUE      =                    (SECTOR_HIVE_UNIQUE -- Hive Broodworlds [!])
+# ENTER_MILITIA            =                    (SECTOR_MILITIA_UNIQUE -- Militia Encampment [!])
+# ENTER_MONK               =                    Illsectrian Oasis Watch Zone
+# ENTER_MORPH              =                    (SECTOR_MORPH_UNIQUE -- Geniocracy Science District [!])
+# ENTER_NEBULA             =                    (SECTOR_UNEXPLORED_GENERIC -- Uncharted Nebulae)
+# ENTER_NEXUS              =                    (SECRET_SYLVAN -- Nexus Point)
+# ENTER_ORCHID             =                    (SECTOR_GATHERING -- Gathering Sector)
+# ENTER_ORCHID_UNIQUE      =                    (SECTOR_GATHERING_UNIQUE -- Gathering Gardenworlds [!])
+# ENTER_ORIGINS            =                    (SECRET_ORIGINS -- Crystalline Origins)
+# ENTER_ORIGINS_RUWEN      =                    (SECRET_ORIGINS_RUWEN -- Crystalline Origins)
+# ENTER_OUTCAST            =                    (SECTOR_OUTCAST -- Outcast Rimworlds)
+# ENTER_OUTCAST_UNIQUE     =                    (SECTOR_OUTCAST_UNIQUE -- Theocracy Badlands [!])
+# ENTER_PIRATE             =                    (SECTOR_PIRATE -- Lawless Sector)
+# ENTER_PIRATE_UNIQUE      =                    (SECTOR_PIRATE_UNIQUE -- The Black Market [!])
+# ENTER_REBEL              =                    (SECTOR_REBEL -- Rebel Sector)
+# ENTER_REBEL_UNIQUE       =                    (SECTOR_REBEL_UNIQUE -- Rebel Stronghold [!])
+# ENTER_ROCK               =                    (SECTOR_THEOCRACY -- Theocracy Sector)
+# ENTER_ROCK_UNIQUE        =                    (SECTOR_THEOCRACY_UNIQUE -- Theocracy Homeworlds [!])
+# ENTER_ROYAL              =                    (SECRET_ROYAL -- Obelisk Homeworlds)
+# ENTER_SALE_ABANDONED     =                    (SECTOR_ABANDONED_GENERIC_HEKTAR -- Abandoned Sector [Sale!])
+# ENTER_SALE_LEECH         =                    (SECTOR_REPUBLIC_HEKTAR -- Republican Zone [Sale!])
+# ENTER_SALE_PIRATE        =                    (SECTOR_PIRATE_HEKTAR -- Lawless Sector [Sale!])
+# ENTER_SALE_SLUG          =                    (SECTOR_KLEPTOCRACY_HEKTAR -- Kleptocracy Nebula [Sale!])
+# ENTER_SEPARATIST         =                    (SECTOR_SEPARATIST -- Liberated Sector,
+#                                               AND SECTOR_SEPARATIST_UNIQUE -- Emancipated
+#                                               Sanctuary [!]. The only faction whose generic
+#                                               and unique sectors share a start event, so one
+#                                               name has to cover both.)
+# ENTER_SHELL              =                    (SECTOR_GENIOCRACY -- Geniocracy Nebula)
+# ENTER_SHELL_UNIQUE       =                    (SECTOR_GENIOCRACY_UNIQUE -- Geniocracy Coreworlds [!])
+# ENTER_SLUG               =                    (SECTOR_KLEPTOCRACY -- Kleptocracy Nebula)
+# ENTER_SLUG_UNIQUE        =                    (SECTOR_KLEPTOCRACY_UNIQUE -- Kleptocracy Capital [!])
+# ENTER_STARGROVE          =                    Stargrove Clearing
+# ENTER_UNION              =                    Union Sector Limit
+# ENTER_UNION_HACKED       =                    -CORRUPTED ENTRY-
+# ENTER_UNION_UNIQUE       =                    Union Coreworlds Boundary Defense
+# ENTER_VAMPWEED           =                    (SECTOR_CONFEDERATE -- Confederate Sector)
+# ENTER_VAMPWEED_UNIQUE    =                    (SECTOR_CONFEDERATE_UNIQUE -- Confederate Coreworlds [!])
+# ENTER_ZOLTAN             =                    (SECTOR_MINISTRY -- Ministry Sector)
+# ENTER_ZOLTAN_UNIQUE      =                    (SECTOR_MINISTRY_UNIQUE -- Ministry Capital [!])
+# LAST_STAND_START         =                    Node 17 Droppoint
+# REALM_MADNESS_START      =                    (SECRET_HER -- The Realm of Madness)
+# SHOWDOWN_BEGIN           =                    (SHOWDOWN_BEGIN -- The Showdown)
+# SHOWDOWN_START           =                    (SHOWDOWN -- The Showdown)
+# START_BEACON             =                    Federation Sector Border
+# START_ESTATE             =                    (SECRET_ESTATE -- Wentworth Innovations HQ)
+# START_HEKTAR             =                    Hektar Asset Protection (TM)
+# START_JERRY              =                    (SECRET_JERRY -- The Jerome Protectorate)
+# START_NIGHTS             =                    (SECRET_NIGHTS -- Royal Kleptocracy Nebulae)
+# START_SPIDER             =                    Infested Exclusion Perimeter
+# THE_ONE_WHO_RHYMES       =                    (SECRET_RHYME -- The Realm of Madness)
+# THE_ONE_WHO_RHYMES_CHAOS =                    (SECRET_RHYME_CHAOS -- The Realm of Madness)
+# TRUE_VICTORY             =                    (SHOWDOWN_WIN -- Resolution)

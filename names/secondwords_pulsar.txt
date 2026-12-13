@@ -1,0 +1,6 @@
+# Second words used only at pulsar beacons, in place of secondwords.txt.
+# One per line. Blank lines and lines starting with # are ignored.
+# Leave this file empty and pulsar beacons use secondwords.txt like any other.
+# Active: read from the event XML's <environment type="pulsar"/> at build time.
+Pulsar
+Neutron Star
